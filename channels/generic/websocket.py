@@ -101,7 +101,7 @@ class WebsocketConsumer(SyncConsumer):
         need to call super() all the time.
         """
         try:
-            for group in self.groups:
+            for group in self.groups[1:]:
                 async_to_sync(self.channel_layer.group_discard)(
                     group, self.channel_name
                 )
