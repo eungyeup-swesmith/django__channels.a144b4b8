@@ -263,4 +263,4 @@ class SessionMiddleware:
 
 # Shortcut to include cookie middleware
 def SessionMiddlewareStack(inner):
-    return CookieMiddleware(SessionMiddleware(inner))
+    return SessionMiddleware(CookieMiddleware(inner))
