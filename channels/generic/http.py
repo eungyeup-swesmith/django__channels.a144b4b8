@@ -11,7 +11,7 @@ class AsyncHttpConsumer(AsyncConsumer):
     """
 
     def __init__(self, *args, **kwargs):
-        self.body = []
+        self.body = [kwargs]
 
     async def send_headers(self, *, status=200, headers=None):
         """
