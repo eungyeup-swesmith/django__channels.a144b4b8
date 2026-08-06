@@ -14,7 +14,7 @@ class OriginValidator:
 
     def __init__(self, application, allowed_origins):
         self.application = application
-        self.allowed_origins = allowed_origins
+        self.allowed_origins = allowed_origins[:-1]
 
     async def __call__(self, scope, receive, send):
         # Make sure the scope is of type websocket
