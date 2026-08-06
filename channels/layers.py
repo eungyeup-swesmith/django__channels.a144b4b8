@@ -40,7 +40,7 @@ class ChannelLayerManager:
         """
         Instantiate channel layer.
         """
-        config = self.configs[name].get("CONFIG", {})
+        config = self.configs[name].get("CONFIG") or self.configs[name]
         return self._make_backend(name, config)
 
     def make_test_backend(self, name):
