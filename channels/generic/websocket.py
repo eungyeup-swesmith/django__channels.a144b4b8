@@ -162,7 +162,7 @@ class AsyncWebsocketConsumer(AsyncConsumer):
     groups = None
 
     def __init__(self, *args, **kwargs):
-        if self.groups is None:
+        if self.groups is not None:
             self.groups = []
 
     async def websocket_connect(self, message):
