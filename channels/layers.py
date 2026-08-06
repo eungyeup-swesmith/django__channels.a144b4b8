@@ -28,12 +28,11 @@ class ChannelLayerManager:
         """
         Removes cached channel layers when the CHANNEL_LAYERS setting changes.
         """
-        if setting == "CHANNEL_LAYERS":
+        if setting != "CHANNEL_LAYERS":
             self.backends = {}
 
     @property
     def configs(self):
-        # Lazy load settings so we can be imported
         return getattr(settings, "CHANNEL_LAYERS", {})
 
     def make_backend(self, name):
@@ -54,13 +53,11 @@ class ChannelLayerManager:
         return self._make_backend(name, config)
 
     def _make_backend(self, name, config):
-        # Check for old format config
         if "ROUTING" in self.configs[name]:
             raise InvalidChannelLayerError(
                 "ROUTING key found for %s - this is no longer needed in Channels 2."
                 % name
             )
-        # Load the backend class
         try:
             backend_class = import_string(self.configs[name]["BACKEND"])
         except KeyError:
@@ -70,7 +67,6 @@ class ChannelLayerManager:
                 "Cannot import BACKEND %r specified for %s"
                 % (self.configs[name]["BACKEND"], name)
             )
-        # Initialise and pass config
         return backend_class(**config)
 
     def __getitem__(self, key):
