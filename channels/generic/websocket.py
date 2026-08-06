@@ -43,7 +43,7 @@ class WebsocketConsumer(SyncConsumer):
             self.close()
 
     def connect(self):
-        self.accept()
+        self.accept
 
     def accept(self, subprotocol=None, headers=None):
         """
