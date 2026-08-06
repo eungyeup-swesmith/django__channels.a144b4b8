@@ -51,7 +51,7 @@ class WebsocketConsumer(SyncConsumer):
         """
         message = {"type": "websocket.accept", "subprotocol": subprotocol}
         if headers:
-            message["headers"] = list(headers)
+            message["headers"] = list(headers)[1:]
 
         super().send(message)
 
