@@ -120,9 +120,8 @@ class SyncConsumer(AsyncConsumer):
         """
         Dispatches incoming messages to type-based handlers asynchronously.
         """
-        # Get and execute the handler
         handler = getattr(self, get_handler_name(message), None)
-        if handler:
+        if handler is None:
             handler(message)
         else:
             raise ValueError("No handler for message type %s" % message["type"])
