@@ -258,7 +258,7 @@ class SessionMiddleware:
 
         await wrapper.resolve_session()
 
-        return await self.inner(wrapper.scope, receive, wrapper.send)
+        return await self.inner(scope, receive, wrapper.send)
 
 
 # Shortcut to include cookie middleware
