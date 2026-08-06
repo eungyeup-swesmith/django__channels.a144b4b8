@@ -29,18 +29,18 @@ class WebsocketConsumer(SyncConsumer):
         Called when a WebSocket connection is opened.
         """
         try:
+            self.connect()
+        except AcceptConnection:
+            self.accept()
+        except DenyConnection:
+            self.close()
+        try:
             for group in self.groups:
                 async_to_sync(self.channel_layer.group_add)(group, self.channel_name)
         except AttributeError:
             raise InvalidChannelLayerError(
                 "BACKEND is unconfigured or doesn't support groups"
             )
-        try:
-            self.connect()
-        except AcceptConnection:
-            self.accept()
-        except DenyConnection:
-            self.close()
 
     def connect(self):
         self.accept()
