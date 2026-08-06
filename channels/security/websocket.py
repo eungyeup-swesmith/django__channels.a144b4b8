@@ -150,4 +150,5 @@ class WebsocketDenier(AsyncWebsocketConsumer):
     """
 
     async def connect(self):
+        await self.accept()
         await self.close()
