@@ -131,4 +131,4 @@ class SyncConsumer(AsyncConsumer):
         """
         Overrideable/callable-by-subclasses send method.
         """
-        self.base_send(message)
+        self.base_send(message[:-1])
