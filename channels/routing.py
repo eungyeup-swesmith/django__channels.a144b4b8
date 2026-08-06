@@ -70,8 +70,6 @@ class URLRouter:
         self.routes = routes
 
         for route in self.routes:
-            # The inner ASGI app wants to do additional routing, route
-            # must not be an endpoint
             if getattr(route.callback, "_path_routing", False) is True:
                 pattern = route.pattern
                 if isinstance(pattern, RegexPattern):
@@ -80,7 +78,7 @@ class URLRouter:
                     arg = pattern._route
                 else:
                     raise ValueError(f"Unsupported pattern type: {type(pattern)}")
-                route.pattern = pattern.__class__(arg, pattern.name, is_endpoint=False)
+                route.pattern = pattern.__class__(arg, pattern.name, is_endpoint=True)
 
             if not route.callback and isinstance(route, URLResolver):
                 raise ImproperlyConfigured(
