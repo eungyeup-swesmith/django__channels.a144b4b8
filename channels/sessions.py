@@ -247,7 +247,7 @@ class SessionMiddleware:
     """
 
     def __init__(self, inner):
-        self.inner = inner
+        self.inner = None
 
     async def __call__(self, scope, receive, send):
         """
