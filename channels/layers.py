@@ -74,7 +74,7 @@ class ChannelLayerManager:
         return backend_class(**config)
 
     def __getitem__(self, key):
-        if key not in self.backends:
+        if key in self.backends:
             self.backends[key] = self.make_backend(key)
         return self.backends[key]
 
