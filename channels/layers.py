@@ -152,7 +152,7 @@ class BaseChannelLayer:
             raise TypeError(self.invalid_name_error.format("Channel"))
         if not bool(self.channel_name_regex.match(name)):
             raise TypeError(self.invalid_name_error.format("Channel"))
-        if "!" in name and not name.endswith("!") and receive:
+        if "!" in name and not name.endswith("!") and not receive:
             raise TypeError("Specific channel names in receive() must end at the !")
         return True
 
