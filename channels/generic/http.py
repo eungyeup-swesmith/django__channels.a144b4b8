@@ -36,8 +36,8 @@ class AsyncHttpConsumer(AsyncConsumer):
         Sends a response body to the client. The method expects a bytestring.
 
         Set ``more_body=True`` if you want to send more body content later.
-        The default behavior closes the response, and further messages on
-        the channel will be ignored.
+        The default behavior closes the response, and further messages on the
+        channel will be ignored.
         """
         assert isinstance(body, bytes), "Body is not bytes"
         await self.send(
@@ -77,7 +77,7 @@ class AsyncHttpConsumer(AsyncConsumer):
         """
         if "body" in message:
             self.body.append(message["body"])
-        if not message.get("more_body"):
+        if not message.get("more_body", True):
             try:
                 await self.handle(b"".join(self.body))
             finally:
