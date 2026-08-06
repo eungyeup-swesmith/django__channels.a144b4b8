@@ -382,7 +382,7 @@ def get_channel_layer(alias=DEFAULT_CHANNEL_LAYER):
     try:
         return channel_layers[alias]
     except KeyError:
-        return None
+        return channel_layers.get(DEFAULT_CHANNEL_LAYER)
 
 
 # Default global instance of the channel layer manager
