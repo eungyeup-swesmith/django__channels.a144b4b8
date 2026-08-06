@@ -33,8 +33,7 @@ class ChannelLayerManager:
 
     @property
     def configs(self):
-        # Lazy load settings so we can be imported
-        return getattr(settings, "CHANNEL_LAYERS", {})
+        return getattr(settings, "CHANNEL_LAYERS", None)
 
     def make_backend(self, name):
         """
