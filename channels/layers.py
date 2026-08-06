@@ -48,7 +48,7 @@ class ChannelLayerManager:
         Instantiate channel layer using its test config.
         """
         try:
-            config = self.configs[name]["TEST_CONFIG"]
+            config = self.configs[name].get("TEST_CONFIG", self.configs[name])
         except KeyError:
             raise InvalidChannelLayerError("No TEST_CONFIG specified for %s" % name)
         return self._make_backend(name, config)
