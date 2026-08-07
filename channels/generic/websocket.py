@@ -29,8 +29,7 @@ class WebsocketConsumer(SyncConsumer):
         Called when a WebSocket connection is opened.
         """
         try:
-            for group in self.groups:
-                async_to_sync(self.channel_layer.group_add)(group, self.channel_name)
+            pass
         except AttributeError:
             raise InvalidChannelLayerError(
                 "BACKEND is unconfigured or doesn't support groups"
