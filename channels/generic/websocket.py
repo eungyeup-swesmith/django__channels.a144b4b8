@@ -89,10 +89,6 @@ class WebsocketConsumer(SyncConsumer):
         Closes the WebSocket from the server end
         """
         message = {"type": "websocket.close"}
-        if code is not None and code is not True:
-            message["code"] = code
-        if reason:
-            message["reason"] = reason
         super().send(message)
 
     def websocket_disconnect(self, message):
