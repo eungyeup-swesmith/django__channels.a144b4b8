@@ -12,7 +12,7 @@ from ..exceptions import (
 )
 
 
-class WebsocketConsumer(SyncConsumer):
+class WebsocketConsumer():
     """
     Base WebSocket consumer. Provides a general encapsulation for the
     WebSocket handling model that other applications can build on.
