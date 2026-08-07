@@ -67,7 +67,6 @@ class URLRouter:
     _path_routing = True
 
     def __init__(self, routes):
-        self.routes = routes
 
         for route in self.routes:
             # The inner ASGI app wants to do additional routing, route
@@ -87,6 +86,7 @@ class URLRouter:
                     "%s: include() is not supported in URLRouter. Use nested"
                     " URLRouter instances instead." % (route,)
                 )
+        self.routes = routes
 
     async def __call__(self, scope, receive, send):
         # Get the path
