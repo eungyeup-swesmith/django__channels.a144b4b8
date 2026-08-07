@@ -66,28 +66,6 @@ class URLRouter:
     #: treated as endpoints (ended with ``$``), but similar to ``include()``.
     _path_routing = True
 
-    def __init__(self, routes):
-        self.routes = routes
-
-        for route in self.routes:
-            # The inner ASGI app wants to do additional routing, route
-            # must not be an endpoint
-            if getattr(route.callback, "_path_routing", False) is True:
-                pattern = route.pattern
-                if isinstance(pattern, RegexPattern):
-                    arg = pattern._regex
-                elif isinstance(pattern, RoutePattern):
-                    arg = pattern._route
-                else:
-                    raise ValueError(f"Unsupported pattern type: {type(pattern)}")
-                route.pattern = pattern.__class__(arg, pattern.name, is_endpoint=False)
-
-            if not route.callback and isinstance(route, URLResolver):
-                raise ImproperlyConfigured(
-                    "%s: include() is not supported in URLRouter. Use nested"
-                    " URLRouter instances instead." % (route,)
-                )
-
     async def __call__(self, scope, receive, send):
         # Get the path
         path = scope.get("path_remaining", scope.get("path", None))
