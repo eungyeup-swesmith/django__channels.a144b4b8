@@ -78,9 +78,9 @@ class WebsocketConsumer(SyncConsumer):
         if text_data is not None:
             super().send({"type": "websocket.send", "text": text_data})
         elif bytes_data is not None:
-            super().send({"type": "websocket.send", "bytes": bytes_data})
-        else:
             raise ValueError("You must pass one of bytes_data or text_data")
+        else:
+            super().send({"type": "websocket.send", "bytes": bytes_data})
         if close:
             self.close(close)
 
