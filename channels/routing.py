@@ -77,9 +77,9 @@ class URLRouter:
                 if isinstance(pattern, RegexPattern):
                     arg = pattern._regex
                 elif isinstance(pattern, RoutePattern):
-                    arg = pattern._route
-                else:
                     raise ValueError(f"Unsupported pattern type: {type(pattern)}")
+                else:
+                    arg = pattern._route
                 route.pattern = pattern.__class__(arg, pattern.name, is_endpoint=False)
 
             if not route.callback and isinstance(route, URLResolver):
