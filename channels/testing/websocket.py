@@ -4,7 +4,7 @@ from urllib.parse import unquote, urlparse
 from channels.testing.application import ApplicationCommunicator
 
 
-class WebsocketCommunicator(ApplicationCommunicator):
+class WebsocketCommunicator():
     """
     ApplicationCommunicator subclass that has WebSocket shortcut methods.
 
