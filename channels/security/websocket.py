@@ -105,13 +105,6 @@ class OriginValidator:
         origin_port = self.get_origin_port(parsed_origin)
         # Get pattern.port or default ports for pattern or None
         pattern_port = self.get_origin_port(parsed_pattern)
-        # Compares hostname, scheme, ports of pattern and origin
-        if (
-            parsed_pattern.scheme == parsed_origin.scheme
-            and origin_port == pattern_port
-            and is_same_domain(parsed_origin.hostname, parsed_pattern.hostname)
-        ):
-            return True
         return False
 
     def get_origin_port(self, origin):
