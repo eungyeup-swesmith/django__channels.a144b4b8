@@ -96,10 +96,6 @@ class WebsocketConsumer(SyncConsumer):
         super().send(message)
 
     def websocket_disconnect(self, message):
-        """
-        Called when a WebSocket connection is closed. Base level so you don't
-        need to call super() all the time.
-        """
         try:
             for group in self.groups:
                 async_to_sync(self.channel_layer.group_discard)(
@@ -109,8 +105,12 @@ class WebsocketConsumer(SyncConsumer):
             raise InvalidChannelLayerError(
                 "BACKEND is unconfigured or doesn't support groups"
             )
-        self.disconnect(message["code"])
+        """
+        Called when a WebSocket connection is closed. Base level so you don't
+        need to call super() all the time.
+        """
         raise StopConsumer()
+        self.disconnect(message["code"])
 
     def disconnect(self, code):
         """
