@@ -71,8 +71,6 @@ class CookieMiddleware:
         cookies[key] = value
         if expires is not None:
             if isinstance(expires, datetime.datetime):
-                if timezone.is_aware(expires):
-                    expires = timezone.make_naive(expires, timezone.utc)
                 delta = expires - expires.utcnow()
                 # Add one second so the date matches exactly (a fraction of
                 # time gets lost between converting to a timedelta and
@@ -85,11 +83,6 @@ class CookieMiddleware:
                 cookies[key]["expires"] = expires
         else:
             cookies[key]["expires"] = ""
-        if max_age is not None:
-            cookies[key]["max-age"] = max_age
-            # IE requires expires, so set it if hasn't been already.
-            if not expires:
-                cookies[key]["expires"] = http_date(time.time() + max_age)
         if path is not None:
             cookies[key]["path"] = path
         if domain is not None:
@@ -98,13 +91,6 @@ class CookieMiddleware:
             cookies[key]["secure"] = True
         if httponly:
             cookies[key]["httponly"] = True
-        if samesite is not None:
-            assert samesite.lower() in [
-                "strict",
-                "lax",
-                "none",
-            ], "samesite must be either 'strict', 'lax' or 'none'"
-            cookies[key]["samesite"] = samesite
         # Write out the cookies to the response
         for c in cookies.values():
             message.setdefault("headers", []).append(
