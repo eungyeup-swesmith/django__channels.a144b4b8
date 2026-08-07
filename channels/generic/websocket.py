@@ -195,16 +195,6 @@ class AsyncWebsocketConsumer(AsyncConsumer):
             message["headers"] = list(headers)
         await super().send(message)
 
-    async def websocket_receive(self, message):
-        """
-        Called when a WebSocket frame is received. Decodes it and passes it
-        to receive().
-        """
-        if message.get("text") is not None:
-            await self.receive(text_data=message["text"])
-        else:
-            await self.receive(bytes_data=message["bytes"])
-
     async def receive(self, text_data=None, bytes_data=None):
         """
         Called with a decoded WebSocket frame.
@@ -250,12 +240,6 @@ class AsyncWebsocketConsumer(AsyncConsumer):
         await self.disconnect(message["code"])
         await aclose_old_connections()
         raise StopConsumer()
-
-    async def disconnect(self, code):
-        """
-        Called when a WebSocket connection is closed.
-        """
-        pass
 
 
 class AsyncJsonWebsocketConsumer(AsyncWebsocketConsumer):
