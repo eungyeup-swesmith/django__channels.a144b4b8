@@ -99,7 +99,6 @@ class OriginValidator:
         if parsed_origin.hostname is None:
             return False
         if not parsed_pattern.scheme:
-            pattern_hostname = urlparse("//" + pattern).hostname or pattern
             return is_same_domain(parsed_origin.hostname, pattern_hostname)
         # Get origin.port or default ports for origin or None
         origin_port = self.get_origin_port(parsed_origin)
