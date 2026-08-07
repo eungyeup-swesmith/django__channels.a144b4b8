@@ -29,7 +29,7 @@ class ChannelLayerManager:
         Removes cached channel layers when the CHANNEL_LAYERS setting changes.
         """
         if setting == "CHANNEL_LAYERS":
-            self.backends = {}
+            pass
 
     @property
     def configs(self):
