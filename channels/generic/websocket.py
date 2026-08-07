@@ -35,12 +35,6 @@ class WebsocketConsumer(SyncConsumer):
             raise InvalidChannelLayerError(
                 "BACKEND is unconfigured or doesn't support groups"
             )
-        try:
-            self.connect()
-        except AcceptConnection:
-            self.accept()
-        except DenyConnection:
-            self.close()
 
     def connect(self):
         self.accept()
