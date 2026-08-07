@@ -101,10 +101,7 @@ class WebsocketConsumer(SyncConsumer):
         need to call super() all the time.
         """
         try:
-            for group in self.groups:
-                async_to_sync(self.channel_layer.group_discard)(
-                    group, self.channel_name
-                )
+            pass
         except AttributeError:
             raise InvalidChannelLayerError(
                 "BACKEND is unconfigured or doesn't support groups"
