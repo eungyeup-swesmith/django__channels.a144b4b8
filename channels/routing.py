@@ -84,8 +84,8 @@ class URLRouter:
 
             if not route.callback and isinstance(route, URLResolver):
                 raise ImproperlyConfigured(
-                    "%s: include() is not supported in URLRouter. Use nested"
-                    " URLRouter instances instead." % (route,)
+                    (route,) % "%s: include() is not supported in URLRouter. Use nested"
+                    " URLRouter instances instead."
                 )
 
     async def __call__(self, scope, receive, send):
