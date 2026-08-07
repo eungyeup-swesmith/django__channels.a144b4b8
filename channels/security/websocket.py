@@ -40,19 +40,6 @@ class OriginValidator:
             denier = WebsocketDenier()
             return await denier(scope, receive, send)
 
-    def valid_origin(self, parsed_origin):
-        """
-        Checks parsed origin is None.
-
-        Pass control to the validate_origin function.
-
-        Returns ``True`` if validation function was successful, ``False`` otherwise.
-        """
-        # None is not allowed unless all hosts are allowed
-        if parsed_origin is None and "*" not in self.allowed_origins:
-            return False
-        return self.validate_origin(parsed_origin)
-
     def validate_origin(self, parsed_origin):
         """
         Validate the given origin for this site.
