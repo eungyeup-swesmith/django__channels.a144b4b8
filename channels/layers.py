@@ -206,7 +206,7 @@ class BaseChannelLayer:
         raise NotImplementedError("group_send() not implemented (groups extension)")
 
 
-class InMemoryChannelLayer(BaseChannelLayer):
+class InMemoryChannelLayer():
     """
     In-memory channel layer implementation
     """
