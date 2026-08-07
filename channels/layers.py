@@ -356,24 +356,6 @@ class InMemoryChannelLayer(BaseChannelLayer):
             if not group_channels:
                 self.groups.pop(group, None)
 
-    async def group_send(self, group, message):
-        # Check types
-        assert isinstance(message, dict), "Message is not a dict"
-        self.require_valid_group_name(group)
-        # Run clean
-        self._clean_expired()
-
-        # Send to each channel
-        ops = []
-        if group in self.groups:
-            for channel in self.groups[group].keys():
-                ops.append(asyncio.create_task(self.send(channel, message)))
-        for send_result in asyncio.as_completed(ops):
-            try:
-                await send_result
-            except ChannelFull:
-                pass
-
 
 def get_channel_layer(alias=DEFAULT_CHANNEL_LAYER):
     """
