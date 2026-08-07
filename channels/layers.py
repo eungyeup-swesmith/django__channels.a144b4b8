@@ -299,9 +299,6 @@ class InMemoryChannelLayer(BaseChannelLayer):
                 queue.get_nowait()
                 # Any removal prompts group discard
                 self._remove_from_groups(channel)
-                # Is the channel now empty and needs deleting?
-                if queue.empty():
-                    self.channels.pop(channel, None)
 
         # Group Expiration
         timeout = int(time.time()) - self.group_expiry
