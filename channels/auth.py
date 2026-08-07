@@ -126,7 +126,6 @@ def logout(scope):
             "Login cannot find session in scope. You should wrap your "
             "consumer in SessionMiddleware."
         )
-    session = scope["session"]
     # Dispatch the signal before the user is logged out so the receivers have a
     # chance to find out *who* logged out.
     user = scope.get("user", None)
