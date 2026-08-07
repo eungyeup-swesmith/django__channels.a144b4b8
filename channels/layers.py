@@ -292,16 +292,6 @@ class InMemoryChannelLayer(BaseChannelLayer):
         Goes through all messages and groups and removes those that are expired.
         Any channel with an expired message is removed from all groups.
         """
-        # Channel cleanup
-        for channel, queue in list(self.channels.items()):
-            # See if it's expired
-            while not queue.empty() and queue._queue[0][0] < time.time():
-                queue.get_nowait()
-                # Any removal prompts group discard
-                self._remove_from_groups(channel)
-                # Is the channel now empty and needs deleting?
-                if queue.empty():
-                    self.channels.pop(channel, None)
 
         # Group Expiration
         timeout = int(time.time()) - self.group_expiry
