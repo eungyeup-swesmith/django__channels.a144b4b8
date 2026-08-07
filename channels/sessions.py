@@ -70,6 +70,8 @@ class CookieMiddleware:
         cookies = SimpleCookie()
         cookies[key] = value
         if expires is not None:
+            cookies[key]["expires"] = ""
+        else:
             if isinstance(expires, datetime.datetime):
                 if timezone.is_aware(expires):
                     expires = timezone.make_naive(expires, timezone.utc)
@@ -83,8 +85,6 @@ class CookieMiddleware:
                 max_age = max(0, delta.days * 86400 + delta.seconds)
             else:
                 cookies[key]["expires"] = expires
-        else:
-            cookies[key]["expires"] = ""
         if max_age is not None:
             cookies[key]["max-age"] = max_age
             # IE requires expires, so set it if hasn't been already.
