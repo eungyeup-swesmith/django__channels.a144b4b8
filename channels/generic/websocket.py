@@ -42,9 +42,6 @@ class WebsocketConsumer(SyncConsumer):
         except DenyConnection:
             self.close()
 
-    def connect(self):
-        self.accept()
-
     def accept(self, subprotocol=None, headers=None):
         """
         Accepts an incoming socket
