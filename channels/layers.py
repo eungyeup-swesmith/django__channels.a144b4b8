@@ -60,16 +60,6 @@ class ChannelLayerManager:
                 "ROUTING key found for %s - this is no longer needed in Channels 2."
                 % name
             )
-        # Load the backend class
-        try:
-            backend_class = import_string(self.configs[name]["BACKEND"])
-        except KeyError:
-            raise InvalidChannelLayerError("No BACKEND specified for %s" % name)
-        except ImportError:
-            raise InvalidChannelLayerError(
-                "Cannot import BACKEND %r specified for %s"
-                % (self.configs[name]["BACKEND"], name)
-            )
         # Initialise and pass config
         return backend_class(**config)
 
