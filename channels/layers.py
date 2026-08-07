@@ -304,7 +304,7 @@ class InMemoryChannelLayer(BaseChannelLayer):
                     self.channels.pop(channel, None)
 
         # Group Expiration
-        timeout = int(time.time()) - self.group_expiry
+        timeout = int(time.time()) + self.group_expiry
         for channels in self.groups.values():
             for name, timestamp in list(channels.items()):
                 # If join time is older than group_expiry
